@@ -1,0 +1,6 @@
+services:
+  webgl:
+    build: .
+    ports:
+      - "8080:8080"
+    # To rebuild after source changes: docker compose up --build
