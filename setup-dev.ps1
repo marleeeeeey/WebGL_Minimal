@@ -1,12 +1,11 @@
-docker build -f Dockerfile.dev -t webgl-dev .
-Write-Host ""
-Write-Host "Dev image 'webgl-dev' is ready."
+$image = (Select-String -Path Dockerfile -Pattern 'FROM (\S+) AS builder').Matches[0].Groups[1].Value
+docker pull $image
 Write-Host ""
 Write-Host "CLion setup:"
 Write-Host ""
 Write-Host "  Step 1 - Toolchain"
 Write-Host "    Settings -> Build, Execution, Deployment -> Toolchains -> + -> Docker"
-Write-Host "    Image: webgl-dev"
+Write-Host "    Image: $image"
 Write-Host "    (CMake, Build Tool and compilers are detected automatically)"
 Write-Host ""
 Write-Host "  Step 2 - CMake profile"

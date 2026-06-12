@@ -19,7 +19,6 @@ web_gl/
 ├── CMakeLists.txt      — build configuration
 ├── CMakePresets.json   — Emscripten preset for CLion
 ├── Dockerfile          — multi-stage: emsdk (build) → nginx (serve)
-├── Dockerfile.dev      — dev image for CLion Docker toolchain
 ├── compose.yml         — Docker Compose
 ├── nginx.conf          — nginx config with correct MIME type for .wasm
 ├── setup-dev.ps1       — prepares the CLion dev environment (run once)
@@ -56,19 +55,17 @@ docker compose down
 
 Only **Docker Desktop** and **CLion** are required.
 
-**1. Run once to build the dev image:**
+**1. Run once to pull the image and print setup instructions:**
 
 ```powershell
 .\setup-dev.ps1
 ```
 
-The script builds the `webgl-dev` image and prints the exact CLion settings to configure.
-
 **2. Follow the printed instructions:**
 
 | Setting | Value |
 |---|---|
-| Toolchains → Docker → Image | `webgl-dev` |
+| Toolchains → Docker → Image | printed by `setup-dev.ps1` |
 | CMake → Toolchain | `Docker` |
 | CMake → Generator | `Unix Makefiles` |
 | CMake → CMake options | `-DCMAKE_TOOLCHAIN_FILE=/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` |
