@@ -14,13 +14,16 @@ Renders a single color-interpolated triangle in the browser.
 
 ```
 web_gl/
-├── src/main.cpp      — entry point: WebGL2 init, shaders, render loop
-├── shell.html        — HTML wrapper with <canvas>
-├── CMakeLists.txt    — build configuration
-├── Dockerfile        — multi-stage: emsdk (build) → nginx (serve)
-├── compose.yml       — Docker Compose
-├── nginx.conf        — nginx config with correct MIME type for .wasm
-└── build.ps1         — local build script (requires Emscripten on the host)
+├── src/main.cpp        — entry point: WebGL2 init, shaders, render loop
+├── shell.html          — HTML wrapper with <canvas>
+├── CMakeLists.txt      — build configuration
+├── CMakePresets.json   — Emscripten preset for CLion
+├── Dockerfile          — multi-stage: emsdk (build) → nginx (serve)
+├── Dockerfile.dev      — dev image for CLion Docker toolchain
+├── compose.yml         — Docker Compose
+├── nginx.conf          — nginx config with correct MIME type for .wasm
+├── setup-dev.ps1       — prepares the CLion dev environment (run once)
+└── build.ps1           — local build script (requires Emscripten on the host)
 ```
 
 ---
@@ -49,7 +52,32 @@ docker compose down
 
 ---
 
-## Option 2 — Local build
+## Option 2 — CLion + Docker
+
+Only **Docker Desktop** and **CLion** are required.
+
+**1. Run once to build the dev image:**
+
+```powershell
+.\setup-dev.ps1
+```
+
+The script builds the `webgl-dev` image and prints the exact CLion settings to configure.
+
+**2. Follow the printed instructions:**
+
+| Setting | Value |
+|---|---|
+| Toolchains → Docker → Image | `webgl-dev` |
+| CMake → Toolchain | `Docker` |
+| CMake → Generator | `Unix Makefiles` |
+| CMake → CMake options | `-DCMAKE_TOOLCHAIN_FILE=/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` |
+
+**3.** `File → Reload CMake Project` — CLion indexes Emscripten headers from inside the container. No red underlines.
+
+---
+
+## Option 3 — Local build
 
 ### Prerequisites
 
