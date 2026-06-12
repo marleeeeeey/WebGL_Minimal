@@ -26,12 +26,14 @@
   <canvas id="canvas" width="640" height="480"></canvas>
   <div id="status">Loading…</div>
 
-  {{{ SCRIPT }}}
-
   <script>
-    Module.onRuntimeInitialized = function() {
-      document.getElementById('status').textContent = 'Running';
+    var Module = {
+      onRuntimeInitialized: function() {
+        document.getElementById('status').textContent = 'Running';
+      }
     };
   </script>
+
+  {{{ SCRIPT }}}
 </body>
 </html>
